@@ -227,7 +227,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .logo-area img {
-  height: 68px;
+  height: 84px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -235,7 +235,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .site-header.is-sticky .logo-area img {
-  height: 58px;
+  height: 70px;
 }
 
 /* Brand Text Logo ("biocleaning") */
@@ -5287,7 +5287,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .footer-brand-logo img {
-  height: 42px;
+  height: 48px;
   width: auto;
   display: block;
 }

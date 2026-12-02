@@ -41,7 +41,7 @@
 }
 
 .mobile-logo img {
-  height: 48px;
+  height: 56px;
   width: auto;
   display: block;
 }
@@ -445,7 +445,7 @@
     height: 80px;
   }
   .logo-area img {
-    height: 54px;
+    height: 64px;
   }
   .logo-text {
     font-size: 1.7rem;
