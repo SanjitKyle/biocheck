@@ -683,20 +683,27 @@
   }
   .about-cta-card {
     flex-direction: column;
-    padding: 40px 24px;
+    padding: 48px 0;
     text-align: center;
-    gap: 28px;
+    gap: 26px;
   }
   .about-cta-title {
     font-size: 1.85rem;
+  }
+  .about-cta-desc {
+    margin-left: auto;
+    margin-right: auto;
   }
   .cta-trust-micro-strip {
     justify-content: center;
   }
   .about-cta-action {
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
     width: 100%;
-    gap: 16px;
+    padding: 0;
+    gap: 12px;
   }
   .btn-cta-gold-pill {
     width: 100%;
@@ -1161,5 +1168,35 @@
   }
   .service-compare-panel {
     padding: 24px 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .blog-v2-featured {
+    grid-template-columns: 1fr;
+  }
+  .blog-v2-featured-media {
+    min-height: 260px;
+  }
+  .blog-v2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-v2-section {
+    padding: 44px 0 64px;
+  }
+  .blog-v2-featured-body {
+    padding: 26px 22px;
+  }
+  .blog-v2-grid {
+    grid-template-columns: 1fr;
+  }
+  .blog-reader-hero {
+    height: 180px;
+  }
+  .blog-reader-scroll {
+    padding: 22px 20px;
   }
 }

@@ -481,35 +481,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Cascading Parent Category -> Child Service Dropdowns
   const SERVICE_CATALOG = {
-    residential: [
-      { value: 'residential-cleaning', label: 'All Residential Services' },
-      { value: 'office-workspace-cleaning', label: 'Office & Workspace Cleaning' },
-      { value: 'corporate-facility-maintenance', label: 'Corporate Facility Maintenance' },
-      { value: 'residential-floor-scrubbing', label: 'Residential Floor Scrubbing' },
-      { value: 'industrial-warehouse-cleaning', label: 'Industrial & Warehouse Cleaning' },
-      { value: 'healthcare-clinic-sanitization', label: 'Healthcare & Clinic Sanitization' },
-      { value: 'post-construction-cleanup', label: 'Post-Construction Cleanup' }
+    painting: [
+      { value: 'building-painting', label: 'All Building Painting Services' },
+      { value: 'exterior-building-painting', label: 'Exterior Building Painting' },
+      { value: 'interior-painting-decorating', label: 'Interior Painting & Decorating' },
+      { value: 'commercial-facade-coatings', label: 'Commercial & Strata Painting' },
+      { value: 'woodwork-trim-varnishing', label: 'Woodwork, Trim & Varnishing' },
+      { value: 'texture-feature-wall-finishes', label: 'Plaster, Render & Feature Finishes' },
+      { value: 'surface-prep-waterproofing', label: 'Surface Prep & Waterproofing' }
     ],
-    domestic: [
-      { value: 'domestic-cleaning', label: 'All Domestic Services' },
-      { value: 'house-apartment-deep-clean', label: 'House & Apartment Deep Clean' },
-      { value: 'kitchen-oven-degreasing', label: 'Kitchen & Oven Degreasing' },
-      { value: 'bathroom-sanitization-tiles', label: 'Bathroom Sanitization & Tiles' },
-      { value: 'carpet-upholstery-steaming', label: 'Carpet & Upholstery Steaming' },
-      { value: 'move-in-move-out-cleaning', label: 'Move-In / Move-Out Cleaning' },
-      { value: 'spring-seasonal-refresh', label: 'Spring Seasonal Refresh' },
-      { value: 'bio-safe-allergen-elimination', label: 'Bio-Safe Allergen Elimination' }
+    renovation: [
+      { value: 'renovating-home-improvement', label: 'All Renovating & Home Improvement' },
+      { value: 'full-home-renovations', label: 'Full Home & Building Renovations' },
+      { value: 'kitchen-bathroom-remodeling', label: 'Kitchen & Bathroom Remodeling' },
+      { value: 'carpentry-flooring-tiling', label: 'Carpentry, Flooring & Tiling' },
+      { value: 'drywall-plastering-ceilings', label: 'Drywall, Plastering & Ceilings' },
+      { value: 'extensions-loft-conversions', label: 'Extensions & Structural Upgrades' },
+      { value: 'windows-doors-decking', label: 'Doors, Windows & Timber Decking' },
+      { value: 'general-home-repairs', label: 'General Home Improvement & Repairs' }
     ],
-    bio: [
-      { value: 'bio-cleaning', label: 'All Bio Cleaning Services' },
-      { value: 'biohazard-trauma-cleaning', label: 'Biohazard & Trauma Cleaning' },
-      { value: 'environmental-structural-restoration', label: 'Environmental & Structural Restoration' },
-      { value: 'infection-control-public-health', label: 'Infection Control & Public Health' },
-      { value: 'social-mental-health-cleaning', label: 'Social & Mental-Health-Related Cleaning' }
+    fencing_shade: [
+      { value: 'fencing-outdoor-shade', label: 'All Fencing & Outdoor Shade' },
+      { value: 'timber-composite-fencing', label: 'Timber & Composite Fencing' },
+      { value: 'metal-security-fencing', label: 'Metal, Aluminum & Security Fencing' },
+      { value: 'patio-pergolas-shade-sails', label: 'Pergolas, Gazebos & Shade Sails' },
+      { value: 'carports-awnings-canopies', label: 'Carports, Awnings & Patio Covers' }
     ],
     other: [
-      { value: 'general-enquiry', label: 'General Cleaning Enquiry' },
-      { value: 'custom-site-survey', label: 'Custom Site Visit / Mixed Spaces' }
+      { value: 'general-enquiry', label: 'General Project Enquiry' },
+      { value: 'custom-site-survey', label: 'Free On-Site Survey & Quote' }
     ]
   };
 
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const formData = new FormData(contactForm);
-      const subject = `Cleaning enquiry from ${formData.get('name')}`;
+      const subject = `Project quote enquiry from ${formData.get('name')}`;
       const body = [
         `Name: ${formData.get('name')}`,
         `Email: ${formData.get('email')}`,
@@ -594,10 +594,10 @@ document.addEventListener('DOMContentLoaded', () => {
         `Category: ${formData.get('category') || 'Not specified'}`,
         `Service: ${formData.get('service') || 'Not specified'}`,
         '',
-        'How can we help?',
+        'Project details:',
         formData.get('message')
       ].join('\n');
-      const mailto = `mailto:hello@dublcheckcleaningglasgow.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:hello@apexcraftbuilding.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const status = document.getElementById('contactFormStatus');
 
       if (status) {
@@ -677,9 +677,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const img = item.querySelector('img');
       if (img && lightboxImg) {
         lightboxImg.src = img.getAttribute('src') || '';
-        lightboxImg.alt = img.getAttribute('alt') || 'Cleaning showcase preview';
+        lightboxImg.alt = img.getAttribute('alt') || 'Project showcase preview';
       }
-      if (lightboxCategory) lightboxCategory.textContent = item.getAttribute('data-gallery-label') || 'Cleaning Service';
+      if (lightboxCategory) lightboxCategory.textContent = item.getAttribute('data-gallery-label') || 'Property Service';
       if (lightboxCounter) lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${currentVisibleItems.length}`;
       if (lightboxTitle) lightboxTitle.textContent = item.getAttribute('data-gallery-title') || '';
       if (lightboxDesc) lightboxDesc.textContent = item.getAttribute('data-gallery-desc') || '';
@@ -796,5 +796,91 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Start auto tab rotation
     startAutoTab();
+  }
+
+  // 12. Blog V2 Category Filter & Interactive Full-Article Reader Modal
+  const blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
+  const blogCards = Array.from(document.querySelectorAll('[data-blog-category]'));
+  const blogCountStatus = document.getElementById('blogCountStatus');
+  const blogReaderModal = document.getElementById('blogReaderModal');
+
+  if (blogFilterBtns.length > 0 && blogCards.length > 0) {
+    blogFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-blog-filter');
+        let visible = 0;
+        blogFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        blogCards.forEach((card) => {
+          const match = cat === 'all' || card.getAttribute('data-blog-category') === cat;
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        if (blogCountStatus) {
+          blogCountStatus.textContent = `Showing ${visible} of ${blogCards.length} guides`;
+        }
+      });
+    });
+  }
+
+  if (blogReaderModal) {
+    const readerImg = document.getElementById('blogReaderImg');
+    const readerCat = document.getElementById('blogReaderCat');
+    const readerDate = document.getElementById('blogReaderDate');
+    const readerReadTime = document.getElementById('blogReaderTime');
+    const readerTitle = document.getElementById('blogReaderTitle');
+    const readerContent = document.getElementById('blogReaderContent');
+    const readerServiceLink = document.getElementById('blogReaderServiceLink');
+    const closeBtns = blogReaderModal.querySelectorAll('[data-blog-close]');
+
+    function openBlogArticle(articleId) {
+      const card = document.getElementById(articleId);
+      if (!card) return;
+      const template = card.querySelector('.blog-v2-full-template');
+      const img = card.querySelector('.blog-v2-card-media img');
+      if (readerImg && img) {
+        readerImg.src = img.getAttribute('src') || '';
+        readerImg.alt = img.getAttribute('alt') || '';
+      }
+      if (readerCat) readerCat.textContent = card.getAttribute('data-blog-label') || 'Guide';
+      if (readerDate) readerDate.textContent = card.getAttribute('data-blog-date') || '';
+      if (readerReadTime) readerReadTime.textContent = card.getAttribute('data-blog-time') || '';
+      if (readerTitle) readerTitle.textContent = card.getAttribute('data-blog-title') || '';
+      if (readerContent && template) readerContent.innerHTML = template.innerHTML;
+      if (readerServiceLink) {
+        readerServiceLink.setAttribute('href', card.getAttribute('data-blog-service-href') || 'index.html#services');
+        readerServiceLink.querySelector('span').textContent = card.getAttribute('data-blog-service-label') || 'Explore Service';
+      }
+      blogReaderModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBlogArticle() {
+      blogReaderModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-article]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-open-article');
+        if (id) openBlogArticle(id);
+      });
+    });
+
+    closeBtns.forEach((b) => b.addEventListener('click', closeBlogArticle));
+    document.addEventListener('keydown', (e) => {
+      if (!blogReaderModal.hidden && e.key === 'Escape') closeBlogArticle();
+    });
+
+    // Support direct hash links from homepage (e.g., blog.html#planning-home-renovation)
+    if (window.location.hash) {
+      const hashId = window.location.hash.slice(1);
+      if (document.getElementById(hashId)) {
+        setTimeout(() => openBlogArticle(hashId), 200);
+      }
+    }
   }
 });
